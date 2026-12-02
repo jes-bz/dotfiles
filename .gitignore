@@ -1,76 +1,45 @@
-# ====================
-# GitHub CLI (can contain tokens)
-# ====================
-gh/
+# This repo lives directly in ~/.config, where every app drops its own state,
+# caches and credentials (rclone, gh, VS Code, browsers, ...). So ignore
+# everything by default and opt in only the directories that are real config.
+# A new app directory stays private until it is explicitly added below.
+/*
 
-# ====================
-# Sensitive / Binary
-# ====================
-dconf/
-nordvpn/
-pulse/
-evolution/
-ibus/
+!/.gitignore
+!/.gitmodules
+!/bat/
+!/btop/
+!/glow/
+!/htop/
+!/micro/
+!/nix/
+!/systemd/
+!/tmux/
+!/zsh/
 
-# ====================
-# Cache & Temp
-# ====================
-.cache/
+# ---- exclusions inside tracked directories ----
+
+# micro: editor buffers and backups
+/micro/buffers/
+/micro/backups/
+
+# nix: build output symlinks and the per-user nix.conf
+# (which may hold access-tokens)
+/nix/result*
+/nix/nix.conf
+
+# systemd: only drop-ins for Nix-managed services; other units stay local
+/systemd/*
+!/systemd/user/
+/systemd/user/*
+!/systemd/user/t3code.service.d/
+/systemd/user/t3code.service.d/local.conf
+
+# zsh: history, sessions and completion caches
+/zsh/.zsh_history
+/zsh/.zsh_sessions/
+/zsh/.zcompdump*
+*.zwc
+
+# ---- global ----
 *.log
-
-# ====================
-# Nix (can contain secrets)
-# ====================
-# Ignore everything except flake.nix
-nix/*
-# except the flake itself
-!nix/flake.nix
-!nix/flake.lock
-!nix/chatgpt-desktop.nix
-!nix/npm-packages/
-!nix/update-npm.sh
-
-# ====================
-# System (not user config)
-# ====================
-systemd/
-
-# ====================
-# Thunar (file manager cache)
-# ====================
-Thunar/
-
-# ====================
-# XDG / System generated
-# ====================
-user-dirs.dirs
-user-dirs.locale
-xdg-terminals.list
-
-# ====================
-# Shell history
-# ====================
-zsh/.zsh_history
-
-# ====================
-# Superfile themes
-# ====================
-superfile/theme/
-
-# ====================
-# Zsh completions cache
-# ====================
-zsh/.zcompdump*
-
-# ====================
-# Desktop Environments
-# ====================
-gtk-3.0/
-xfce4/
-
-# ====================
-# Browser and app runtime data
-# ====================
-Codex/
-chromium/
-micro/buffers/
+.DS_Store

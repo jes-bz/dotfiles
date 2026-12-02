@@ -1,8 +1,8 @@
 # ChatGPT Desktop (official OpenAI Linux preview build), packaged from the .deb.
-# To update: download the new .deb, run `sha256sum` on it, and bump `version` + `sha256` below.
+# OpenAI only publishes a rolling "latest" .deb, so this always builds the newest
+# release (needs --impure).
 { stdenv
 , lib
-, fetchurl
 , dpkg
 , gnutar
 , autoPatchelfHook
@@ -28,18 +28,25 @@
 , pango
 , systemd
 , tpm2-tss
-, xorg
+, libx11
+, libxcomposite
+, libxdamage
+, libxext
+, libxfixes
+, libxrandr
+, libxcb
 }:
 
-stdenv.mkDerivation rec {
+let
+  system = stdenv.hostPlatform.system;
+  arch = { aarch64-linux = "arm64"; x86_64-linux = "amd64"; }.${system}
+    or (throw "chatgpt-desktop: unsupported system ${system}");
+  src = builtins.fetchurl "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_${arch}.deb";
+in
+stdenv.mkDerivation {
   pname = "chatgpt-desktop";
-  version = "26.924.22138";
-
-  src = fetchurl {
-    # OpenAI's rolling "latest" URL; hash is pinned so bump it on updates.
-    url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_arm64.deb";
-    sha256 = "6570f078c5ea25461ce103b2e31fa7dd6c5e717136fa9237c701d22db62b5e3f";
-  };
+  version = "latest";
+  inherit src;
 
   nativeBuildInputs = [ dpkg gnutar autoPatchelfHook ];
 
@@ -67,13 +74,13 @@ stdenv.mkDerivation rec {
     stdenv.cc.cc.lib
     systemd
     tpm2-tss
-    xorg.libX11
-    xorg.libXcomposite
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXrandr
-    xorg.libxcb
+    libx11
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
+    libxcb
   ];
 
   unpackPhase = ''
@@ -108,6 +115,6 @@ stdenv.mkDerivation rec {
     description = "ChatGPT desktop application by OpenAI";
     homepage = "https://openai.com/chatgpt/desktop/";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    platforms = [ "aarch64-linux" ];
+    platforms = [ "aarch64-linux" "x86_64-linux" ];
   };
 }

@@ -4,7 +4,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 
-export PATH=$HOME/bin:/usr/local/bin:/opt/local/bin:/opt/local/sbin:$HOME/.local/bin:$PATH
+export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 export CLAUDE_ENV_FILE="$HOME/.claude/shell-init.sh"
 export TERM=xterm-256color
 export LANG="en_US.UTF-8"
@@ -221,10 +221,9 @@ alias l.="eza -a | grep -E '^\\.'"
 
 # bat
 alias cat="bat --paging=never"
-alias bat="bat"
 
 # nix
-alias nix-rebuild='nix flake update --flake ~/.config/nix && nix shell ~/.config/nix'
+alias nix-rebuild='nix flake update --flake ~/.config/nix && nix profile upgrade nix --impure --refresh && systemctl --user try-restart t3code.service'
 
 # git
 unalias g &>/dev/null
@@ -300,14 +299,6 @@ fi
 eval "$(zoxide init zsh --cmd cd)"
 
 
-
-
-
 # -- syntax highlighting (must be last) -----------------------------------
 
 source ~/.config/zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-
-# Nix
-if [ -e /etc/profile.d/nix.sh ]; then
-  . /etc/profile.d/nix.sh
-fi
