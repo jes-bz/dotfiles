@@ -33,6 +33,8 @@ if ! command -v google-chrome-stable >/dev/null; then
 fi
 
 install -d -m 755 /etc/s23-host
+install -d -m 755 /etc/opt/chrome/policies/managed
+install -m 644 /mnt/android/chrome-extensions.json /etc/opt/chrome/policies/managed/s23-agent-extensions.json
 install -m 644 /mnt/android/supervisord.conf /etc/s23-host/supervisord.conf
 install -m 644 /mnt/android/t3.conf /etc/s23-host/t3.conf
 install -m 755 /mnt/android/start-browser.sh /usr/local/bin/s23-start-browser

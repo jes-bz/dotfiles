@@ -33,7 +33,7 @@ nix profile add --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/
 export PATH="$profile/bin:$PATH"
 ```
 
-If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools and Claude Code. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
+If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools, Antigravity CLI (`agy`), Claude Code, and Codex. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
 
 Add the profile's `bin` directory to your shell startup file to keep it on `PATH` in new sessions.
 
@@ -63,7 +63,7 @@ Open an SSH tunnel from your workstation:
 ssh -NT -L 5901:127.0.0.1:5901 -p 8022 jesbz@PHONE_HOST
 ```
 
-Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/s23-host/vnc-password`. Install and sign into the browser extensions in Chrome. The profile is stored at `~/.local/share/s23-chrome`. Chrome runs with its sandbox disabled under PRoot.
+Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/s23-host/vnc-password`. The bootstrap configures Chrome to install Muse from Meta and Claude from the Chrome Web Store. You can disable either extension and sign in separately. The profile is stored at `~/.local/share/s23-chrome`. Chrome runs with its sandbox disabled under PRoot.
 
 Check or restart the browser from that same shell:
 

@@ -47,7 +47,9 @@
       ]);
 
       androidApps = pkgs: terminalApps pkgs ++ (with pkgs; [
+        antigravity-cli
         claude-code
+        codex
         (callPackage ./t3.nix {
           pinnedRelease = {
             version = "0.1.8";
