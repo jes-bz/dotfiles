@@ -14,4 +14,8 @@ if [ ! -s "$HOME/.config/tigervnc/passwd" ]; then
     tigervncpasswd -f < "$state/vnc-password" > "$HOME/.config/tigervnc/passwd.new"
     mv "$HOME/.config/tigervnc/passwd.new" "$HOME/.config/tigervnc/passwd"
 fi
+
+# Tunneled viewers all arrive from 127.0.0.1, so the per-host blacklist would lock out every client.
+printf 'UseBlacklist=0\n' > "$HOME/.config/tigervnc/config"
+
 exec supervisord -c /etc/android-host/supervisord.conf
