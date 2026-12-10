@@ -24,12 +24,12 @@ mkdir -p ~/.config/nix
 printf '%s\n' 'sandbox = false' 'experimental-features = nix-command flakes' > ~/.config/nix/nix.conf
 installer=$(mktemp)
 curl -fsSL https://nixos.org/nix/install -o "$installer"
-sh "$installer" --no-daemon
+sh "$installer" --no-daemon --no-channel-add
 rm "$installer"
 . ~/.nix-profile/etc/profile.d/nix.sh
 profile="$HOME/.local/state/nix/profiles/agent-tools"
 mkdir -p "$(dirname "$profile")"
-nix profile install --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/s23-host/nix#android-agent"
+nix profile add --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/s23-host/nix#android-agent"
 export PATH="$profile/bin:$PATH"
 ```
 
