@@ -34,5 +34,6 @@ fi
 
 install -d -m 755 /etc/s23-host
 install -m 644 /mnt/android/supervisord.conf /etc/s23-host/supervisord.conf
+install -m 644 /mnt/android/t3.conf /etc/s23-host/t3.conf
 install -m 755 /mnt/android/start-browser.sh /usr/local/bin/s23-start-browser
 install -m 755 /mnt/android/chrome-session.sh /usr/local/bin/s23-chrome-session

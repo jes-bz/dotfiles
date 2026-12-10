@@ -28,6 +28,7 @@
 !/android/start-browser.sh
 !/android/start-host.sh
 !/android/supervisord.conf
+!/android/t3.conf
 
 # micro: editor buffers and backups
 /micro/buffers/

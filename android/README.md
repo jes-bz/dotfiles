@@ -37,6 +37,24 @@ If you already use Nix in this Debian container, merge the two settings into you
 
 Add the profile's `bin` directory to your shell startup file to keep it on `PATH` in new sessions.
 
+## T3 Code
+
+After installing the Nix profile, enable T3 in the `jesbz` shell:
+
+```sh
+mkdir -p ~/.config/s23-host/supervisor.d
+install -m 600 /etc/s23-host/t3.conf ~/.config/s23-host/supervisor.d/t3.conf
+```
+
+For direct Meshnet access, edit the copied file and replace `--host 127.0.0.1` with `--host PHONE_MESH_IP`, using the phone's actual Meshnet IPv4 address. Then load the service:
+
+```sh
+supervisorctl -c /etc/s23-host/supervisord.conf reread
+supervisorctl -c /etc/s23-host/supervisord.conf update t3
+```
+
+Supervisor starts T3 on port 3000 at boot. Use `t3 pair` in the Debian shell to get a one-time pairing URL. With the Meshnet bind, use the URL directly from a permitted Meshnet peer. With the loopback bind, first run `ssh -NT -L 3000:127.0.0.1:3000 -p 8022 jesbz@PHONE_HOST` on your workstation.
+
 ## Browser
 
 Open an SSH tunnel from your workstation:
