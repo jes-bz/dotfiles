@@ -27,6 +27,7 @@
 !/android/chrome-extensions.json
 !/android/browser-session.sh
 !/android/install-debian.sh
+!/android/nix-rebuild.sh
 !/android/start-browser.sh
 !/android/start-host.sh
 !/android/supervisord.conf

@@ -41,6 +41,8 @@ If you already use Nix in this Debian container, merge the two settings into you
 
 Add the profile's `bin` directory to your shell startup file to keep it on `PATH` in new sessions.
 
+Run `nix-rebuild` as `jesbz` to update the profile. It updates the flake lock, upgrades the profile, keeps only the current and previous profile versions, collects the store, and restarts T3. Restart the browser separately to load a new Chromium.
+
 ## T3 Code
 
 After installing the Nix profile, enable T3 in the `jesbz` shell:
