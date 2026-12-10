@@ -48,7 +48,6 @@
 
       androidApps = pkgs: terminalApps pkgs ++ (with pkgs; [
         claude-code
-        nodejs_22
         (callPackage ./t3.nix {
           pinnedRelease = {
             version = "0.1.8";

@@ -27,10 +27,15 @@ curl -fsSL https://nixos.org/nix/install -o "$installer"
 sh "$installer" --no-daemon
 rm "$installer"
 . ~/.nix-profile/etc/profile.d/nix.sh
-nix profile install "path:$HOME/.config/s23-host/nix#android-agent"
+profile="$HOME/.local/state/nix/profiles/agent-tools"
+mkdir -p "$(dirname "$profile")"
+nix profile install --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/s23-host/nix#android-agent"
+export PATH="$profile/bin:$PATH"
 ```
 
-If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools, Claude Code, and Node.js. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
+If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools and Claude Code. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
+
+Add the profile's `bin` directory to your shell startup file to keep it on `PATH` in new sessions.
 
 ## Browser
 
