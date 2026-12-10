@@ -9,6 +9,10 @@ This branch targets stock ARM64 Android with Termux and Debian 13 under PRoot. S
 3. Add your SSH public key to Termux's `~/.ssh/authorized_keys` and verify login on port 8022. Once key login works, disable password and keyboard-interactive authentication in Termux's sshd configuration.
 4. Reboot and check SSH and VNC remotely. If the phone has a PIN, pattern, or password, unlock it once after reboot before testing.
 
+## Blackout
+
+Android runs background apps on the slower cores. Keeping Termux in the foreground lets the host use the faster ones. Run `blackout` in Termux for a black, cursorless full-screen terminal; any key exits. Pair it with Developer options > Stay awake, minimum brightness, and app pinning. Bootstrap installs `blackout` into Termux's `bin` and, if none exists, a `termux.properties` that hides the extra-keys row.
+
 ## Agent tools
 
 Enter Debian from Termux:

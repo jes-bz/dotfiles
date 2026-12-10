@@ -22,6 +22,7 @@
 # android: track provisioning only
 /android/*
 !/android/README.md
+!/android/blackout.sh
 !/android/bootstrap.sh
 !/android/chrome-extensions.json
 !/android/browser-session.sh
@@ -30,6 +31,7 @@
 !/android/start-host.sh
 !/android/supervisord.conf
 !/android/t3.conf
+!/android/termux.properties
 !/android/t3-mesh-watchdog.conf
 !/android/t3-mesh-watchdog.sh
 

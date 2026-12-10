@@ -8,6 +8,12 @@ if [ "$(uname -m)" != aarch64 ]; then
 fi
 
 pkg install -y openssh proot-distro
+
+install -m 755 "$repo/android/blackout.sh" "$PREFIX/bin/blackout"
+install -d -m 700 "$HOME/.termux"
+if [ ! -e "$HOME/.termux/termux.properties" ]; then
+    install -m 600 "$repo/android/termux.properties" "$HOME/.termux/termux.properties"
+fi
 if ! proot-distro login debian --isolated -- /bin/true; then
     proot-distro install debian:13
 fi
