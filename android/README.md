@@ -53,6 +53,14 @@ supervisorctl -c /etc/android-host/supervisord.conf reread
 supervisorctl -c /etc/android-host/supervisord.conf update t3
 ```
 
+With the Meshnet bind, also install the watchdog. NordVPN rebuilds its tunnel when it reconnects or changes servers, and T3's listener does not recover on its own. The watchdog restarts T3 after 90 seconds without a response:
+
+```sh
+sed 's/PHONE_MESH_IP/<mesh ip>/' /etc/android-host/t3-mesh-watchdog.conf > ~/.config/android-host/supervisor.d/t3-mesh-watchdog.conf
+supervisorctl -c /etc/android-host/supervisord.conf reread
+supervisorctl -c /etc/android-host/supervisord.conf update t3-mesh-watchdog
+```
+
 Supervisor starts T3 on port 3000 at boot. Use `t3 pair` in the Debian shell to get a one-time pairing URL. With the Meshnet bind, use the URL directly from a permitted Meshnet peer. With the loopback bind, first run `ssh -NT -L 3000:127.0.0.1:3000 -p 8022 jesbz@PHONE_HOST` on your workstation.
 
 ## Browser

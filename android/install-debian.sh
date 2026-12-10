@@ -39,3 +39,5 @@ install -m 644 /mnt/android/supervisord.conf /etc/android-host/supervisord.conf
 install -m 644 /mnt/android/t3.conf /etc/android-host/t3.conf
 install -m 755 /mnt/android/start-browser.sh /usr/local/bin/android-host-start
 install -m 755 /mnt/android/chrome-session.sh /usr/local/bin/android-chrome-session
+install -m 755 /mnt/android/t3-mesh-watchdog.sh /usr/local/bin/t3-mesh-watchdog
+install -m 644 /mnt/android/t3-mesh-watchdog.conf /etc/android-host/t3-mesh-watchdog.conf
