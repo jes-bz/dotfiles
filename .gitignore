@@ -30,6 +30,8 @@
 !/android/start-host.sh
 !/android/supervisord.conf
 !/android/t3.conf
+!/android/t3-mesh-watchdog.conf
+!/android/t3-mesh-watchdog.sh
 
 # micro: editor buffers and backups
 /micro/buffers/
