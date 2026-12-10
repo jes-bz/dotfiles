@@ -1,11 +1,13 @@
 # T3 Code CLI/server, packaged from the official GitHub release tarball.
-# Always builds the latest release, resolved at evaluation time (needs --impure).
+# The default tracks the latest release (needs --impure).
 { stdenv
 , lib
 , autoPatchelfHook
+, fetchurl
 , writeShellApplication
 , jq
 , vulkan-loader
+, pinnedRelease ? null
 }:
 
 let
@@ -15,10 +17,11 @@ let
     or (throw "t3: unsupported system ${system}");
 
   # The desktop app's updater feed names the current release.
-  version =
+  version = if pinnedRelease != null then pinnedRelease.version else
     let feed = builtins.readFile (builtins.fetchurl "${release}/latest/download/latest-linux.yml");
         match = builtins.match "(.*\n)?version: ([^\n]+)\n.*" feed;
     in if match == null then throw "t3: could not read the latest version" else builtins.elemAt match 1;
+  url = "${release}/download/v${version}/t3-${version}-linux-${arch}.tar.gz";
 
   # The service launcher only runs versions under ~/.t3/runtime/versions/<v>.
   # This points that slot at the profile's build; t3code.service runs it as ExecStartPre.
@@ -48,7 +51,10 @@ stdenv.mkDerivation {
   pname = "t3";
   inherit version;
 
-  src = builtins.fetchurl "${release}/download/v${version}/t3-${version}-linux-${arch}.tar.gz";
+  src = if pinnedRelease == null then builtins.fetchurl url else fetchurl {
+    inherit url;
+    inherit (pinnedRelease) hash;
+  };
 
   nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ stdenv.cc.cc.lib vulkan-loader ];

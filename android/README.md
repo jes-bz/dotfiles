@@ -1,0 +1,50 @@
+# Android agent host
+
+This branch targets stock ARM64 Android with Termux and Debian 13 under PRoot. Supervisor runs TigerVNC, Openbox, and desktop Chrome as `jesbz` in Debian. The Android app keeps its assigned UID.
+
+## Bootstrap
+
+1. Install Termux and Termux:Boot from the same source. Open Termux:Boot once. Set up the phone's mesh access in Android.
+2. Get this checkout onto the phone and run `bash android/bootstrap.sh` from Termux. The script installs the Debian browser stack, copies the locked Nix config, and starts the same script Termux:Boot will run.
+3. Add your SSH public key to Termux's `~/.ssh/authorized_keys` and verify login on port 8022. Once key login works, disable password and keyboard-interactive authentication in Termux's sshd configuration.
+4. Reboot and check SSH and VNC remotely. If the phone has a PIN, pattern, or password, unlock it once after reboot before testing.
+
+## Agent tools
+
+Enter Debian from Termux:
+
+```sh
+proot-distro login debian --isolated --user jesbz
+```
+
+For a new single-user Nix installation, run these commands as `jesbz`:
+
+```sh
+mkdir -p ~/.config/nix
+printf '%s\n' 'sandbox = false' 'experimental-features = nix-command flakes' > ~/.config/nix/nix.conf
+installer=$(mktemp)
+curl -fsSL https://nixos.org/nix/install -o "$installer"
+sh "$installer" --no-daemon
+rm "$installer"
+. ~/.nix-profile/etc/profile.d/nix.sh
+nix profile install "path:$HOME/.config/s23-host/nix#android-agent"
+```
+
+If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools, Claude Code, and Node.js. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
+
+## Browser
+
+Open an SSH tunnel from your workstation:
+
+```sh
+ssh -NT -L 5901:127.0.0.1:5901 -p 8022 jesbz@PHONE_HOST
+```
+
+Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/s23-host/vnc-password`. Install and sign into the browser extensions in Chrome. The profile is stored at `~/.local/share/s23-chrome`. Chrome runs with its sandbox disabled under PRoot.
+
+Check or restart the browser from that same shell:
+
+```sh
+supervisorctl -c /etc/s23-host/supervisord.conf status
+supervisorctl -c /etc/s23-host/supervisord.conf restart browser
+```

@@ -6,6 +6,7 @@
 
 !/.gitignore
 !/.gitmodules
+!/android/
 !/bat/
 !/btop/
 !/glow/
@@ -17,6 +18,16 @@
 !/zsh/
 
 # ---- exclusions inside tracked directories ----
+
+# android: track provisioning only
+/android/*
+!/android/README.md
+!/android/bootstrap.sh
+!/android/chrome-session.sh
+!/android/install-debian.sh
+!/android/start-browser.sh
+!/android/start-host.sh
+!/android/supervisord.conf
 
 # micro: editor buffers and backups
 /micro/buffers/
