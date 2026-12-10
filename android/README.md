@@ -29,7 +29,7 @@ rm "$installer"
 . ~/.nix-profile/etc/profile.d/nix.sh
 profile="$HOME/.local/state/nix/profiles/agent-tools"
 mkdir -p "$(dirname "$profile")"
-nix profile add --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/s23-host/nix#android-agent"
+nix profile add --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/android-host/nix#android-agent"
 export PATH="$profile/bin:$PATH"
 ```
 
@@ -42,15 +42,15 @@ Add the profile's `bin` directory to your shell startup file to keep it on `PATH
 After installing the Nix profile, enable T3 in the `jesbz` shell:
 
 ```sh
-mkdir -p ~/.config/s23-host/supervisor.d
-install -m 600 /etc/s23-host/t3.conf ~/.config/s23-host/supervisor.d/t3.conf
+mkdir -p ~/.config/android-host/supervisor.d
+install -m 600 /etc/android-host/t3.conf ~/.config/android-host/supervisor.d/t3.conf
 ```
 
 For direct Meshnet access, edit the copied file and replace `--host 127.0.0.1` with `--host PHONE_MESH_IP`, using the phone's actual Meshnet IPv4 address. Then load the service:
 
 ```sh
-supervisorctl -c /etc/s23-host/supervisord.conf reread
-supervisorctl -c /etc/s23-host/supervisord.conf update t3
+supervisorctl -c /etc/android-host/supervisord.conf reread
+supervisorctl -c /etc/android-host/supervisord.conf update t3
 ```
 
 Supervisor starts T3 on port 3000 at boot. Use `t3 pair` in the Debian shell to get a one-time pairing URL. With the Meshnet bind, use the URL directly from a permitted Meshnet peer. With the loopback bind, first run `ssh -NT -L 3000:127.0.0.1:3000 -p 8022 jesbz@PHONE_HOST` on your workstation.
@@ -63,11 +63,11 @@ Open an SSH tunnel from your workstation:
 ssh -NT -L 5901:127.0.0.1:5901 -p 8022 jesbz@PHONE_HOST
 ```
 
-Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/s23-host/vnc-password`. The bootstrap configures Chrome to install Muse from Meta and Claude from the Chrome Web Store. You can disable either extension and sign in separately. The profile is stored at `~/.local/share/s23-chrome`. Chrome runs with its sandbox disabled under PRoot.
+Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/android-host/vnc-password`. The bootstrap configures Chrome to install Muse from Meta and Claude from the Chrome Web Store. You can disable either extension and sign in separately. The profile is stored at `~/.local/share/android-chrome`. Chrome runs with its sandbox disabled under PRoot.
 
 Check or restart the browser from that same shell:
 
 ```sh
-supervisorctl -c /etc/s23-host/supervisord.conf status
-supervisorctl -c /etc/s23-host/supervisord.conf restart browser
+supervisorctl -c /etc/android-host/supervisord.conf status
+supervisorctl -c /etc/android-host/supervisord.conf restart browser
 ```

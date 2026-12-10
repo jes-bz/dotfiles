@@ -14,5 +14,5 @@ fi
 
 proot-distro login debian --isolated --bind "$repo:/mnt" -- /bin/bash /mnt/android/install-debian.sh
 install -d -m 700 "$HOME/.termux/boot"
-install -m 700 "$repo/android/start-host.sh" "$HOME/.termux/boot/10-s23-host"
-"$HOME/.termux/boot/10-s23-host"
+install -m 700 "$repo/android/start-host.sh" "$HOME/.termux/boot/10-android-host"
+"$HOME/.termux/boot/10-android-host"

@@ -11,8 +11,8 @@ if ! getent passwd jesbz >/dev/null; then
 fi
 home=$(getent passwd jesbz | cut -d: -f6)
 group=$(id -gn jesbz)
-install -d -m 700 -o jesbz -g "$group" "$home/workspace" "$home/.config" "$home/.config/s23-host" "$home/.config/s23-host/nix"
-install -m 644 -o jesbz -g "$group" /mnt/nix/*.nix /mnt/nix/flake.lock "$home/.config/s23-host/nix/"
+install -d -m 700 -o jesbz -g "$group" "$home/workspace" "$home/.config" "$home/.config/android-host" "$home/.config/android-host/nix"
+install -m 644 -o jesbz -g "$group" /mnt/nix/*.nix /mnt/nix/flake.lock "$home/.config/android-host/nix/"
 if [ ! -e /nix ]; then
     install -d -m 755 -o jesbz -g "$group" /nix
 fi
@@ -32,10 +32,10 @@ if ! command -v google-chrome-stable >/dev/null; then
     apt-get install -y "$package"
 fi
 
-install -d -m 755 /etc/s23-host
+install -d -m 755 /etc/android-host
 install -d -m 755 /etc/opt/chrome/policies/managed
-install -m 644 /mnt/android/chrome-extensions.json /etc/opt/chrome/policies/managed/s23-agent-extensions.json
-install -m 644 /mnt/android/supervisord.conf /etc/s23-host/supervisord.conf
-install -m 644 /mnt/android/t3.conf /etc/s23-host/t3.conf
-install -m 755 /mnt/android/start-browser.sh /usr/local/bin/s23-start-browser
-install -m 755 /mnt/android/chrome-session.sh /usr/local/bin/s23-chrome-session
+install -m 644 /mnt/android/chrome-extensions.json /etc/opt/chrome/policies/managed/android-agent-extensions.json
+install -m 644 /mnt/android/supervisord.conf /etc/android-host/supervisord.conf
+install -m 644 /mnt/android/t3.conf /etc/android-host/t3.conf
+install -m 755 /mnt/android/start-browser.sh /usr/local/bin/android-host-start
+install -m 755 /mnt/android/chrome-session.sh /usr/local/bin/android-chrome-session

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 umask 077
-state="$HOME/.local/state/s23-host"
+state="$HOME/.local/state/android-host"
 install -d -m 700 "$state" "$HOME/.config/tigervnc"
 exec 9>"$state/launcher.lock"
 flock -n 9 || exit 0
@@ -14,4 +14,4 @@ if [ ! -s "$HOME/.config/tigervnc/passwd" ]; then
     tigervncpasswd -f < "$state/vnc-password" > "$HOME/.config/tigervnc/passwd.new"
     mv "$HOME/.config/tigervnc/passwd.new" "$HOME/.config/tigervnc/passwd"
 fi
-exec supervisord -c /etc/s23-host/supervisord.conf
+exec supervisord -c /etc/android-host/supervisord.conf
