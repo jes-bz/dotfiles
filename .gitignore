@@ -24,7 +24,7 @@
 !/android/README.md
 !/android/bootstrap.sh
 !/android/chrome-extensions.json
-!/android/chrome-session.sh
+!/android/browser-session.sh
 !/android/install-debian.sh
 !/android/start-browser.sh
 !/android/start-host.sh

@@ -1,6 +1,6 @@
 # Android agent host
 
-This branch targets stock ARM64 Android with Termux and Debian 13 under PRoot. Supervisor runs TigerVNC, Openbox, and desktop Chrome as `jesbz` in Debian. The Android app keeps its assigned UID.
+This branch targets stock ARM64 Android with Termux and Debian 13 under PRoot. Supervisor runs TigerVNC, Openbox, and Chromium as `jesbz` in Debian. The Android app keeps its assigned UID.
 
 ## Bootstrap
 
@@ -33,7 +33,7 @@ nix profile add --max-jobs 1 --cores 2 --profile "$profile" "path:$HOME/.config/
 export PATH="$profile/bin:$PATH"
 ```
 
-If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools, Antigravity CLI (`agy`), Claude Code, and Codex. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
+If you already use Nix in this Debian container, merge the two settings into your config before installing the profile. The profile uses the repo's lockfile for the terminal tools, Antigravity CLI (`agy`), Claude Code, Codex, Chromium, and Mesa. The browser service starts once this profile exists. The flake pins the T3 CLI release and archive hash separately. Sign in to providers separately on each phone.
 
 Add the profile's `bin` directory to your shell startup file to keep it on `PATH` in new sessions.
 
@@ -71,7 +71,9 @@ Open an SSH tunnel from your workstation:
 ssh -NT -L 5901:127.0.0.1:5901 -p 8022 jesbz@PHONE_HOST
 ```
 
-Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/android-host/vnc-password`. The bootstrap configures Chrome to install Muse from Meta and Claude from the Chrome Web Store. You can disable either extension and sign in separately. The profile is stored at `~/.local/share/android-chrome`. Chrome runs with its sandbox disabled under PRoot.
+Connect a VNC client to `127.0.0.1:5901`. View the generated VNC password directly inside the `jesbz` shell with `cat ~/.local/state/android-host/vnc-password`. The bootstrap configures Chromium to install Muse from Meta and Claude from the Chrome Web Store. You can disable either extension and sign in separately. The profile is stored at `~/.local/share/android-chromium`. Chromium runs with its sandbox disabled under PRoot.
+
+Chromium renders on the phone's Adreno GPU through Mesa's Turnip driver, which reaches the GPU through Android's KGSL device. The VNC X server lacks DRI3, so `MESA_VK_WSI_DEBUG=sw` copies finished frames to the display in software. The Termux:Boot script binds an empty file over `/proc/bus/pci/devices`, because Chromium's PCI probe otherwise exits the GPU process. Check `chrome://gpu` for `ANGLE (Qualcomm, Vulkan ... Turnip Adreno ...)`.
 
 Check or restart the browser from that same shell:
 

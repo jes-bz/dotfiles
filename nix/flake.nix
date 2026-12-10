@@ -46,10 +46,15 @@
         docker
       ]);
 
-      androidApps = pkgs: terminalApps pkgs ++ (with pkgs; [
+      # btop can't run under PRoot on Android (no access to /sys/devices)
+      androidApps = pkgs: pkgs.lib.remove pkgs.btop (terminalApps pkgs) ++ (with pkgs; [
         antigravity-cli
         claude-code
         codex
+
+        # Browser; mesa provides Turnip for Vulkan rendering on Adreno through KGSL
+        chromium
+        mesa
         (callPackage ./t3.nix {
           pinnedRelease = {
             version = "0.1.8";

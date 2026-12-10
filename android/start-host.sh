@@ -10,4 +10,9 @@ sshd -t
 if ! pgrep -u "$(id -u)" -x sshd >/dev/null; then
     sshd
 fi
-proot-distro login debian --isolated --user jesbz --detach -- /usr/local/bin/android-host-start
+
+# Chromium's PCI probe exits its GPU process when /proc/bus/pci/devices is missing.
+: > "$state/pci-devices"
+proot-distro login debian --isolated --user jesbz --detach \
+    --bind "$state/pci-devices:/proc/bus/pci/devices" \
+    -- /usr/local/bin/android-host-start
